@@ -1,0 +1,116 @@
+{
+  "new_hire": {
+    "name": "Jane Smith",
+    "role": "Senior Backend Engineer",
+    "level": "L5",
+    "start_date": "2026-02-01",
+    "manager": "Sarah Chen",
+    "onboarding_buddy": "Bob Martinez"
+  },
+  "plan_30_days": {
+    "theme": "Foundation - Setup, Learn, Meet",
+    "goals": [
+      "Understand codebase architecture and development workflow",
+      "Complete environment setup and access provisioning",
+      "Ship first small contribution",
+      "Meet key stakeholders and team members",
+      "Understand team mission and current priorities"
+    ],
+    "measurable_outcomes": [
+      "Development environment fully configured",
+      "Successfully merged 1-2 small PRs (bug fixes, docs)",
+      "Completed codebase onboarding walkthrough",
+      "Met 1:1 with manager, buddy, and 5+ teammates",
+      "Attended all team rituals (standups, planning, retros)"
+    ],
+    "weekly_activities": [
+      {
+        "week": 1,
+        "focus": "Setup and orientation",
+        "deliverables": ["Laptop setup", "Access granted", "Read documentation", "Shadow buddy"]
+      },
+      {
+        "week": 2,
+        "focus": "First contributions",
+        "deliverables": ["Fix 1-2 low-priority bugs", "Submit first PRs", "Code review observation"]
+      },
+      {
+        "week": 3,
+        "focus": "Domain deep-dive",
+        "deliverables": ["Architecture walkthrough", "Meet cross-functional partners", "Attend design review"]
+      },
+      {
+        "week": 4,
+        "focus": "Checkpoint and reflection",
+        "deliverables": ["30-day review with manager", "Feedback discussion", "Set Q2 goals"]
+      }
+    ],
+    "stakeholders": [
+      {"name": "Sarah Chen", "role": "Manager", "interaction": "Weekly 1:1s"},
+      {"name": "Bob Martinez", "role": "Onboarding Buddy", "interaction": "Daily check-ins"},
+      {"name": "Tech Lead", "role": "Architecture guidance", "interaction": "Weekly technical sync"},
+      {"name": "Product Manager", "role": "Product context", "interaction": "Bi-weekly sync"}
+    ],
+    "risks": [
+      {
+        "risk": "Environment setup blockers",
+        "likelihood": "medium",
+        "mitigation": "Pre-provision access before start date, IT support on day 1"
+      },
+      {
+        "risk": "Codebase complexity overwhelming",
+        "likelihood": "medium",
+        "mitigation": "Pair programming sessions, incremental learning plan"
+      },
+      {
+        "risk": "Remote isolation",
+        "likelihood": "low",
+        "mitigation": "Daily check-ins with buddy, virtual coffee chats with team"
+      }
+    ]
+  },
+  "plan_60_days": {
+    "theme": "Contribution - Own, Build, Present",
+    "goals": [
+      "Own end-to-end features independently",
+      "Demonstrate technical competency for level",
+      "Build relationships across organization",
+      "Begin mentoring and knowledge sharing"
+    ],
+    "measurable_outcomes": [
+      "Shipped 1-2 medium-sized features independently",
+      "Participated in on-call rotation or shadowed",
+      "Presented technical topic at team meeting",
+      "Received formal peer feedback",
+      "Contributed to team improvement (docs, tooling, process)"
+    ]
+  },
+  "plan_90_days": {
+    "theme": "Impact - Lead, Drive, Excel",
+    "goals": [
+      "Operate autonomously at level expectations",
+      "Drive initiatives beyond assigned work",
+      "Demonstrate ownership and leadership",
+      "Successfully complete probation period"
+    ],
+    "measurable_outcomes": [
+      "Led design and implementation of significant feature",
+      "Proactively identified and solved problem",
+      "Positive feedback from peers and stakeholders",
+      "Met all competency expectations (technical, leadership, collaboration)",
+      "Manager recommendation to continue employment"
+    ]
+  },
+  "checkpoints": [
+    {"day": 7, "type": "informal", "focus": "Setup complete? Any blockers?"},
+    {"day": 30, "type": "formal", "focus": "Foundation review, ready for more ownership?"},
+    {"day": 60, "type": "formal", "focus": "Contribution assessment, feedback"},
+    {"day": 90, "type": "formal", "focus": "Performance review, probation decision"}
+  ],
+  "success_criteria": {
+    "technical": "Independently ships features at level expectations, makes sound technical decisions",
+    "collaboration": "Works effectively with team and cross-functional partners",
+    "ownership": "Takes initiative, identifies problems, drives solutions",
+    "growth": "Learns quickly, adapts to feedback, demonstrates trajectory"
+  }
+}

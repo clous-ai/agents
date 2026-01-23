@@ -1,0 +1,276 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Engineering Hiring Intake Document",
+  "description": "Structured intake for engineering role requisitions",
+  "type": "object",
+  "required": ["role", "business_context", "requirements", "competencies", "compensation", "timeline"],
+  "properties": {
+    "role": {
+      "type": "object",
+      "required": ["title", "level", "team", "reports_to", "location"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Standard industry job title",
+          "examples": ["Senior Backend Engineer", "Staff Frontend Engineer", "Principal Engineer"]
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Junior", "Mid", "Senior", "Staff", "Senior Staff", "Principal", "Distinguished"],
+          "description": "Engineering level/seniority"
+        },
+        "team": {
+          "type": "string",
+          "description": "Team name",
+          "examples": ["Platform", "Product", "Infrastructure", "Data"]
+        },
+        "department": {
+          "type": "string",
+          "description": "Department or organization",
+          "default": "Engineering"
+        },
+        "reports_to": {
+          "type": "string",
+          "description": "Direct manager's name and title",
+          "examples": ["Jane Smith, Engineering Manager", "John Doe, Director of Engineering"]
+        },
+        "location": {
+          "type": "string",
+          "description": "Location requirements",
+          "examples": ["Remote (US)", "San Francisco, CA", "Hybrid (SF/Remote)", "Remote (Global)"]
+        },
+        "employment_type": {
+          "type": "string",
+          "enum": ["Full-time", "Contract", "Part-time"],
+          "default": "Full-time"
+        }
+      }
+    },
+    "business_context": {
+      "type": "object",
+      "required": ["role_type", "business_need", "urgency"],
+      "properties": {
+        "role_type": {
+          "type": "string",
+          "enum": ["new_headcount", "backfill", "conversion", "reorg"],
+          "description": "Type of role opening"
+        },
+        "business_need": {
+          "type": "string",
+          "description": "Why this role is needed (2-3 sentences)",
+          "examples": ["Platform team is scaling to support 10x user growth. Need senior engineer to lead database optimization and caching infrastructure."]
+        },
+        "impact_if_unfilled": {
+          "type": "string",
+          "description": "What happens if role remains open",
+          "examples": ["Product launch delayed by 2-3 months. Existing team overloaded, risk of burnout."]
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"],
+          "description": "Hiring urgency level"
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "required": ["must_have", "nice_to_have"],
+      "properties": {
+        "must_have": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Non-negotiable requirements (skills, not demographics)",
+          "examples": [
+            ["5+ years backend development experience", "Python or Go production expertise", "Distributed systems design experience", "Track record of mentoring engineers"]
+          ],
+          "minItems": 3,
+          "maxItems": 8
+        },
+        "nice_to_have": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Differentiating but not required",
+          "examples": [
+            ["Kubernetes experience", "PostgreSQL optimization", "Previous startup experience", "Open source contributions"]
+          ],
+          "maxItems": 6
+        },
+        "years_experience": {
+          "type": "string",
+          "description": "Experience range (use cautiously to avoid age bias)",
+          "examples": ["5-8 years", "8+ years", "3-5 years"],
+          "pattern": "^\\d+-?\\d*\\+? years$"
+        },
+        "education": {
+          "type": ["string", "null"],
+          "description": "Educational requirements (only if truly required)",
+          "examples": ["BS in Computer Science or equivalent experience", null]
+        }
+      }
+    },
+    "competencies": {
+      "type": "object",
+      "required": ["technical", "leadership", "collaboration"],
+      "properties": {
+        "technical": {
+          "type": "object",
+          "required": ["weight", "description", "key_skills"],
+          "properties": {
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Relative weight (0-1), typically 0.6-0.8 for engineering roles"
+            },
+            "description": {
+              "type": "string",
+              "description": "What technical success looks like"
+            },
+            "key_skills": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Core technical areas"
+            }
+          }
+        },
+        "leadership": {
+          "type": "object",
+          "required": ["weight", "description", "expectations"],
+          "properties": {
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Relative weight (0-1), typically 0.1-0.3"
+            },
+            "description": {
+              "type": "string",
+              "description": "Leadership expectations for level"
+            },
+            "expectations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Specific leadership behaviors"
+            }
+          }
+        },
+        "collaboration": {
+          "type": "object",
+          "required": ["weight", "description", "expectations"],
+          "properties": {
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Relative weight (0-1), typically 0.1-0.2"
+            },
+            "description": {
+              "type": "string",
+              "description": "Collaboration expectations"
+            },
+            "expectations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Key collaboration behaviors"
+            }
+          }
+        }
+      }
+    },
+    "compensation": {
+      "type": "object",
+      "required": ["base_range", "market_positioning"],
+      "properties": {
+        "base_range": {
+          "type": "string",
+          "description": "Base salary range (15-25% spread recommended)",
+          "pattern": "^\\$[\\d,]+-[\\d,]+k?$",
+          "examples": ["$180k-220k", "$220,000-$280,000"]
+        },
+        "equity_range": {
+          "type": "string",
+          "description": "Equity as percentage or option count",
+          "examples": ["0.15-0.25%", "10,000-15,000 options"]
+        },
+        "total_comp_target": {
+          "type": "string",
+          "description": "Target total compensation including equity",
+          "examples": ["$250k-300k"]
+        },
+        "market_positioning": {
+          "type": "string",
+          "enum": ["market-rate", "above-market", "below-market"],
+          "description": "How compensation compares to market"
+        },
+        "rationale": {
+          "type": "string",
+          "description": "Justification for compensation decision"
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["target_start_date", "interview_slots_per_week"],
+      "properties": {
+        "target_start_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Desired start date for candidate"
+        },
+        "intake_approval_date": {
+          "type": "string",
+          "format": "date",
+          "description": "When intake was/will be approved"
+        },
+        "sourcing_start_date": {
+          "type": "string",
+          "format": "date",
+          "description": "When to begin sourcing candidates"
+        },
+        "interview_slots_per_week": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Available interview slots per week"
+        },
+        "estimated_weeks_to_offer": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 12,
+          "description": "Expected weeks from first screen to offer"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "created_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "created_by": {
+          "type": "string",
+          "description": "Hiring manager name"
+        },
+        "approved_by": {
+          "type": ["string", "null"],
+          "description": "Approver name (manager, director, etc.)"
+        },
+        "version": {
+          "type": "string",
+          "default": "1.0"
+        }
+      }
+    }
+  }
+}

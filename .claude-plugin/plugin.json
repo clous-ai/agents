@@ -1,0 +1,23 @@
+{
+  "name": "clous-eng-mgmt",
+  "version": "0.1.0",
+  "description": "Comprehensive engineering management toolkit for the complete employee lifecycle - from hiring to performance management",
+  "author": {
+    "name": "Clous AI",
+    "email": "team@clous.ai",
+    "url": "https://clous.ai"
+  },
+  "homepage": "https://github.com/clousai/agents",
+  "repository": "https://github.com/clousai/agents",
+  "license": "MIT",
+  "keywords": [
+    "engineering-management",
+    "hiring",
+    "performance",
+    "onboarding",
+    "career-development",
+    "feedback",
+    "people-management",
+    "hr-tech"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "role": {
+    "title": "Senior Backend Engineer",
+    "level": "Senior",
+    "team": "Platform",
+    "department": "Engineering",
+    "reports_to": "Sarah Chen, Engineering Manager - Platform",
+    "location": "Remote (US timezones)",
+    "employment_type": "Full-time"
+  },
+  "business_context": {
+    "role_type": "new_headcount",
+    "business_need": "Platform team is scaling to support 10x user growth over next 12 months. Need senior engineer to lead database optimization, caching architecture, and API performance improvements. Current team of 5 engineers cannot handle both feature development and infrastructure scaling.",
+    "impact_if_unfilled": "Product launch delayed 2-3 months. API response times degrade as user base grows. Existing team faces burnout risk from on-call load. Technical debt accumulates in data layer.",
+    "urgency": "high"
+  },
+  "requirements": {
+    "must_have": [
+      "5+ years backend development in production environments",
+      "Expert-level Python or Go programming",
+      "Distributed systems design and debugging experience",
+      "PostgreSQL or similar relational database optimization",
+      "RESTful API design and scaling patterns",
+      "Experience with caching strategies (Redis, Memcached)",
+      "Track record of mentoring mid-level engineers"
+    ],
+    "nice_to_have": [
+      "Kubernetes and container orchestration",
+      "GraphQL API experience",
+      "Event-driven architecture (Kafka, RabbitMQ)",
+      "Previous startup or high-growth company experience",
+      "Open source contributions to backend frameworks",
+      "Technical writing or documentation skills"
+    ],
+    "years_experience": "5-8 years",
+    "education": null
+  },
+  "competencies": {
+    "technical": {
+      "weight": 0.70,
+      "description": "Design and implement scalable backend systems. Optimize database queries and caching layers. Debug complex distributed systems issues. Make sound architectural decisions for 10x scale.",
+      "key_skills": [
+        "Backend architecture",
+        "Database optimization",
+        "API design",
+        "Distributed systems",
+        "Performance tuning",
+        "Code quality and testing"
+      ]
+    },
+    "leadership": {
+      "weight": 0.20,
+      "description": "Mentor 2-3 mid-level engineers. Lead technical design discussions. Influence architectural decisions beyond immediate team. Set coding standards and best practices.",
+      "expectations": [
+        "Mentor junior/mid engineers through code reviews",
+        "Lead design docs for major features",
+        "Present technical topics at engineering all-hands",
+        "Drive consensus on technical decisions",
+        "Improve team processes and standards"
+      ]
+    },
+    "collaboration": {
+      "weight": 0.10,
+      "description": "Partner with product, data, and infrastructure teams. Communicate technical concepts to non-technical stakeholders. Participate in on-call rotation.",
+      "expectations": [
+        "Work cross-functionally with product and design",
+        "Explain technical tradeoffs to stakeholders",
+        "Write clear documentation for APIs and systems",
+        "Participate in on-call rotation (1 week per quarter)",
+        "Contribute to engineering culture and hiring"
+      ]
+    }
+  },
+  "compensation": {
+    "base_range": "$180k-$220k",
+    "equity_range": "0.15-0.25%",
+    "total_comp_target": "$250k-$300k",
+    "market_positioning": "market-rate",
+    "rationale": "Competitive with Series B startups in Bay Area and tech hubs. Equity percentage reflects senior IC role with potential Staff track. Range accommodates experience variance (5-8 years) and allows negotiation headroom."
+  },
+  "timeline": {
+    "target_start_date": "2026-04-01",
+    "intake_approval_date": "2026-01-22",
+    "sourcing_start_date": "2026-01-27",
+    "interview_slots_per_week": 8,
+    "estimated_weeks_to_offer": 4
+  },
+  "metadata": {
+    "created_date": "2026-01-22",
+    "created_by": "Sarah Chen",
+    "approved_by": "Michael Rodriguez, VP Engineering",
+    "version": "1.0"
+  }
+}

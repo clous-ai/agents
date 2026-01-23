@@ -1,0 +1,40 @@
+{
+  "PreToolUse": [
+    {
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/validate-legal-language.sh \"$FILE\"",
+          "timeout": 10,
+          "description": "Validate legal language in PIP, feedback, and performance documents"
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "Bash",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/log-metrics.sh \"$COMMAND\"",
+          "timeout": 5,
+          "description": "Log when team metrics are analyzed"
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": ".*",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "If the user's message mentions hiring, interviews, PIPs, feedback, burnout, onboarding, performance reviews, or headcount planning, consider suggesting relevant /clous:* commands or skills from the clous-eng-mgmt plugin.",
+          "timeout": 5
+        }
+      ]
+    }
+  ]
+}
