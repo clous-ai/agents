@@ -17,7 +17,7 @@ Generate role-specific 30/60/90 day onboarding plans with measurable outcomes.
    - Manager, onboarding buddy
    - Team context
 
-2. **Design 30-day plan** using developer-onboarding-30-60-90 skill:
+2. **Design 30-day plan** using hreng-onboard-306090 skill:
    - Goals: Foundation (setup, learn codebase, meet team)
    - Outcomes: Environment setup, first PR, stakeholder meetings
    - Activities: Week-by-week breakdown

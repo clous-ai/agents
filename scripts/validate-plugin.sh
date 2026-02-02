@@ -1,7 +1,9 @@
 #!/bin/bash
 # Validate plugin structure and components
 
-echo "🔍 Validating Clous Engineering Management Plugin"
+set -euo pipefail
+
+echo "🔍 Validating Clous HR Engineering Plugin"
 echo ""
 
 ERRORS=0
@@ -19,8 +21,8 @@ fi
 SKILL_COUNT=$(find skills -name "SKILL.md" | wc -l | tr -d ' ')
 echo "✅ Found $SKILL_COUNT skills"
 
-if [ "$SKILL_COUNT" -ne 12 ]; then
-    echo "⚠️  Expected 12 skills, found $SKILL_COUNT"
+if [ "$SKILL_COUNT" -ne 7 ]; then
+    echo "⚠️  Expected 7 skills, found $SKILL_COUNT"
     WARNINGS=$((WARNINGS + 1))
 fi
 
@@ -32,6 +34,11 @@ echo "✅ Found $CMD_COUNT commands"
 AGENT_COUNT=$(find agents -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 echo "✅ Found $AGENT_COUNT agents"
 
+if [ "$AGENT_COUNT" -ne 3 ]; then
+    echo "⚠️  Expected 3 agents, found $AGENT_COUNT"
+    WARNINGS=$((WARNINGS + 1))
+fi
+
 # Check hooks
 if [ -f "hooks/hooks.json" ]; then
     echo "✅ Hooks configuration found"
@@ -40,16 +47,43 @@ else
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# Check for SKILL.md frontmatter
+# Check for SKILL.md frontmatter and skeleton
+
 echo ""
-echo "📋 Checking SKILL.md frontmatter..."
-for skill in skills/*/SKILL.md; do
-    if grep -q "^name:" "$skill" && grep -q "^description:" "$skill"; then
-        echo "  ✅ $(dirname $skill | xargs basename)"
-    else
-        echo "  ❌ Missing frontmatter: $(dirname $skill | xargs basename)"
+echo "📋 Checking skill structure..."
+for skill in skills/*; do
+    if [ ! -d "$skill" ]; then
+        continue
+    fi
+    name=$(basename "$skill")
+
+    if [[ "$name" != hreng-* ]]; then
+        echo "  ❌ Skill does not use hreng- prefix: $name"
         ERRORS=$((ERRORS + 1))
     fi
+
+    if [ -f "$skill/SKILL.md" ] && grep -q "^name:" "$skill/SKILL.md" && grep -q "^description:" "$skill/SKILL.md"; then
+        echo "  ✅ $name"
+    else
+        echo "  ❌ Missing SKILL.md frontmatter: $name"
+        ERRORS=$((ERRORS + 1))
+    fi
+
+    if [ ! -f "$skill/references.md" ]; then
+        echo "  ❌ Missing references.md: $name"
+        ERRORS=$((ERRORS + 1))
+    fi
+
+    if [ ! -d "$skill/templates" ] || [ -z "$(ls -A "$skill/templates" 2>/dev/null)" ]; then
+        echo "  ❌ Missing or empty templates/: $name"
+        ERRORS=$((ERRORS + 1))
+    fi
+
+    if [ ! -d "$skill/examples" ] || [ -z "$(ls -A "$skill/examples" 2>/dev/null)" ]; then
+        echo "  ❌ Missing or empty examples/: $name"
+        ERRORS=$((ERRORS + 1))
+    fi
+
 done
 
 # Summary

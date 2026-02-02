@@ -17,19 +17,19 @@ Run diagnostics on team performance, burnout risk, and overall health.
    - Velocity trends (story points, PR throughput)
    - Feedback/sentiment data
 
-2. **Analyze burnout indicators** using developer-burnout-diagnose skill:
+2. **Analyze burnout indicators** using hreng-burnout skill:
    - After-hours work patterns
    - Weekend commits
    - On-call load distribution
    - Meeting overload
 
-3. **Assess performance** using developer-performance-diagnostic skill:
+3. **Assess performance** using hreng-perf-diagnose skill:
    - Individual vs. systemic issues
    - Velocity trends
    - Quality metrics (bugs, incidents)
    - Delivery consistency
 
-4. **Identify skill gaps** using developer-skills-inventory skill:
+4. **Identify skill gaps** using hreng-skills skill:
    - Current capabilities
    - Roadmap requirements
    - Critical gaps

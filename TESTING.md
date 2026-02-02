@@ -1,4 +1,4 @@
-# Testing Guide - Clous Engineering Management Plugin
+# Testing Guide - Clous HR Engineering Plugin
 
 ## Quick Start
 
@@ -11,7 +11,7 @@ Test the plugin locally before distributing to your team.
 claude --plugin-dir .
 
 # Alternative: Copy to Claude plugins directory
-cp -r . ~/.claude/plugins/clous-eng-mgmt
+cp -r . ~/.claude/plugins/clous-hreng
 claude
 ```
 
@@ -21,16 +21,16 @@ claude
 
 Skills are invoked automatically by Claude based on context. Test by asking questions that match the skill descriptions:
 
-**Test developer-hiring-intake:**
+**Test hreng-hire-intake:**
 ```
 You: "I need to start the hiring process for a senior backend engineer"
-Expected: Claude invokes developer-hiring-intake skill
+Expected: Claude invokes hreng-hire-intake skill
 ```
 
-**Test developer-burnout-diagnose:**
+**Test hreng-burnout:**
 ```
 You: "I'm worried about burnout on my team"
-Expected: Claude invokes developer-burnout-diagnose skill
+Expected: Claude invokes hreng-burnout skill
 ```
 
 **Verify all skills:**
@@ -72,32 +72,29 @@ Commands are slash commands you invoke directly:
 
 ### 3. Test Agents
 
-Agents trigger proactively based on user actions:
+Agents orchestrate multi-step workflows:
 
-**Test job-description-reviewer:**
+**Test hreng-hiring:**
 ```
-1. Create a file: job-description.md
-2. Write: "Looking for young, energetic rockstar engineer..."
-3. Save the file
-Expected: Agent triggers, flags "young" (age bias), "rockstar" (unprofessional)
+You: "Build a hiring plan for a senior backend engineer"
+Expected: Agent gathers context, runs hreng-hire-intake, assembles strategy + interview loop
 ```
 
-**Test performance-data-analyzer:**
+**Test hreng-performance:**
 ```
-You: "Team performance seems down this quarter"
-Expected: Agent offers to analyze git data, metrics patterns
+You: "I need a PIP plan for a struggling engineer"
+Expected: Agent runs hreng-perf-diagnose and produces a PIP template
 ```
 
-**Test compensation-benchmarker:**
+**Test hreng-org:**
 ```
-You: "What's market rate for a senior engineer in San Francisco?"
-Expected: Agent triggers, uses WebSearch to research comp data
+You: "Plan headcount for next two quarters"
+Expected: Agent runs hreng-skills + hreng-ladder and outputs headcount plan
 ```
 
 **Verify agents:**
-- Check `/agents` lists all 4 agents
+- Check `/agents` lists all 3 agents
 - Trigger conditions work as expected
-- Agents use appropriate tools (WebSearch, Bash, etc.)
 
 ### 4. Test Hooks
 
@@ -114,13 +111,13 @@ Expected: Hook runs validate-legal-language.sh, warns about problematic terms
 **Test PostToolUse logging:**
 ```
 1. Run: git log --since="1 week ago"
-Expected: Hook logs metrics analysis to ~/.claude/clous-eng-mgmt/logs/
+Expected: Hook logs metrics analysis to ~/.claude/clous-hreng/logs/
 ```
 
 **Test UserPromptSubmit suggestions:**
 ```
 You: "I need to run a performance review cycle"
-Expected: Hook suggests using /clous:feedback-round or relevant skills
+Expected: Hook suggests using /clous:feedback-round or relevant agents
 ```
 
 ## Validation Scripts
@@ -129,7 +126,7 @@ Run validation scripts to check data quality:
 
 ```bash
 # Validate hiring intake
-python skills/developer-hiring-intake/scripts/validate-intake.py intake-example.json
+python skills/hreng-hire-intake/scripts/validate-intake.py intake-example.json
 
 # Validate PIP for legal language
 bash scripts/validate-legal-language.sh pip-example.md
@@ -146,17 +143,9 @@ bash scripts/validate-plugin.sh
 1. /clous:intake
    → Creates intake JSON
 
-2. Ask: "Create recruiting strategy for this role"
-   → Invokes developer-recruiting-strategy skill
-   → Creates strategy JSON
-
-3. Ask: "Design interview loop for this role"
-   → Invokes developer-interview-loop-design skill
-   → Creates interview rubrics
-
-4. Write job description
-   → job-description-reviewer agent triggers
-   → Provides feedback
+2. Ask: "Build a hiring plan for this role"
+   → hreng-hiring agent assembles strategy + interview loop
+   → Provides consolidated plan
 ```
 
 ### Scenario 2: Performance Management
@@ -185,7 +174,7 @@ bash scripts/validate-plugin.sh
 
 2. If burnout detected:
    Ask: "Analyze workload distribution"
-   → performance-data-analyzer agent triggers
+   → hreng-burnout skill runs
    → Recommends interventions
 ```
 
@@ -194,8 +183,8 @@ bash scripts/validate-plugin.sh
 Test with team-specific settings:
 
 ```bash
-# Create .claude/clous-eng-mgmt.local.md
-cp templates/settings-template.md .claude/clous-eng-mgmt.local.md
+# Create .claude/clous-hreng.local.md
+cp templates/settings-template.md .claude/clous-hreng.local.md
 
 # Edit with your team details
 # Test that skills/commands use team config

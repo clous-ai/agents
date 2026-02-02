@@ -16,9 +16,9 @@ Launch structured feedback collection for performance reviews or 360 evaluations
    - Who should provide feedback? (peers, manager, cross-functional)
    - Timeline for collection
 
-2. **Generate prompts** using developer-feedback-collector skill:
+2. **Generate prompts** using the `hreng-performance` agent:
    - Technical excellence questions
-   - Leadership questions  
+   - Leadership questions
    - Collaboration questions
    - Specific examples required
 

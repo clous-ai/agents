@@ -1,4 +1,4 @@
-# Quick Start - Clous Engineering Management Plugin
+# Quick Start - Clous HR Engineering Plugin
 
 Welcome! This plugin provides comprehensive tools for engineering management - from hiring to performance management.
 
@@ -16,7 +16,7 @@ claude --plugin-dir .
 ```bash
 # Copy to Claude plugins directory
 mkdir -p ~/.claude/plugins
-cp -r /Users/alvipe/Desktop/SOFTWARE/agents ~/.claude/plugins/clous-eng-mgmt
+cp -r /Users/alvipe/Desktop/SOFTWARE/agents ~/.claude/plugins/clous-hreng
 claude
 ```
 
@@ -26,7 +26,7 @@ claude
 
 ```bash
 # Copy settings template
-cp templates/settings-template.md .claude/clous-eng-mgmt.local.md
+cp templates/settings-template.md .claude/clous-hreng.local.md
 
 # Edit with your team details
 # - Engineering levels
@@ -53,14 +53,11 @@ cp templates/settings-template.md .claude/clous-eng-mgmt.local.md
 Skills activate automatically when you ask relevant questions:
 
 ```
-"I need to create a recruiting strategy for a senior role"
-→ Invokes developer-recruiting-strategy skill
-
-"Help me design an interview loop"
-→ Invokes developer-interview-loop-design skill
+"I need a structured hiring intake for a senior role"
+→ Invokes hreng-hire-intake skill
 
 "I'm worried about team burnout"
-→ Invokes developer-burnout-diagnose skill
+→ Invokes hreng-burnout skill
 ```
 
 ## Common Workflows
@@ -71,14 +68,8 @@ Skills activate automatically when you ask relevant questions:
 1. /clous:intake
    → Creates structured hiring intake
 
-2. "Create recruiting strategy"
-   → Generates scorecard, sourcing plan
-
-3. "Design interview loop"
-   → Creates competency-based interviews
-
-4. Write job description
-   → job-description-reviewer agent validates
+2. "Build a hiring plan for this role"
+   → hreng-hiring agent assembles strategy + interview loop
 ```
 
 ### Onboard a New Hire
@@ -88,7 +79,7 @@ Skills activate automatically when you ask relevant questions:
    → Creates 30/60/90 day plan
 
 2. "Create career ladder for reference"
-   → Shows level expectations
+   → hreng-ladder skill outputs level expectations
 
 3. Schedule checkpoints from plan
 ```
@@ -97,13 +88,13 @@ Skills activate automatically when you ask relevant questions:
 
 ```
 1. /clous:feedback-round
-   → Collects structured feedback
+   → Collects structured feedback via hreng-performance agent
 
 2. /clous:review-packet
    → Generates promotion/review docs
 
 3. If needed: /clous:pip
-   → Creates legal-safe PIP
+   → Builds PIP plan via hreng-performance agent
 ```
 
 ### Check Team Health
@@ -113,27 +104,19 @@ Skills activate automatically when you ask relevant questions:
    → Analyzes git patterns, metrics
 
 2. "Analyze workload distribution"
-   → performance-data-analyzer runs
-
-3. "What's market rate for engineers?"
-   → compensation-benchmarker researches
+   → hreng-burnout skill runs
 ```
 
 ## Available Tools
 
-### 📚 Skills (12) - Auto-activate on relevant questions
-- `developer-hiring-intake`
-- `developer-recruiting-strategy`
-- `developer-interview-loop-design`
-- `developer-assessment-evaluator`
-- `developer-onboarding-30-60-90`
-- `developer-feedback-collector`
-- `developer-pip-designer`
-- `developer-career-ladder`
-- `developer-skills-inventory`
-- `developer-performance-diagnostic`
-- `developer-burnout-diagnose`
-- `developer-headcount-planner`
+### 📚 Skills (7) - Auto-activate on relevant questions
+- `hreng-hire-intake`
+- `hreng-hire-eval`
+- `hreng-onboard-306090`
+- `hreng-ladder`
+- `hreng-skills`
+- `hreng-perf-diagnose`
+- `hreng-burnout`
 
 ### ⚡ Commands (6) - Interactive wizards
 - `/clous:intake` - Hiring intake
@@ -143,11 +126,10 @@ Skills activate automatically when you ask relevant questions:
 - `/clous:health-check` - Team diagnostics
 - `/clous:onboard` - 30/60/90 planner
 
-### 🤖 Agents (4) - Proactive validators
-- `job-description-reviewer`
-- `interview-rubric-validator`
-- `performance-data-analyzer`
-- `compensation-benchmarker`
+### 🤖 Agents (3) - Orchestrators
+- `hreng-hiring`
+- `hreng-performance`
+- `hreng-org`
 
 ## Getting Help
 
@@ -161,7 +143,7 @@ Skills activate automatically when you ask relevant questions:
 
 1. **Start with `/clous:intake`** for hiring
 2. **Use `/help`** to see all commands
-3. **Configure team settings** in `.claude/clous-eng-mgmt.local.md`
+3. **Configure team settings** in `.claude/clous-hreng.local.md`
 4. **Validate outputs** with scripts in `skills/*/scripts/`
 5. **Consult legal** before PIPs, terminations, compensation decisions
 

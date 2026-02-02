@@ -23,7 +23,7 @@ Create comprehensive promotion packets or performance review documentation.
    - Collaboration examples
    - Peer feedback
 
-3. **Map to competencies** using developer-career-ladder skill:
+3. **Map to competencies** using hreng-ladder skill:
    - Technical excellence (60-70%)
    - Leadership (10-30%)
    - Collaboration (10-20%)

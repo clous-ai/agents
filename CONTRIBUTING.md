@@ -1,4 +1,4 @@
-# Contributing to Clous Engineering Management Plugin
+# Contributing to Clous HR Engineering Plugin
 
 Thank you for considering contributing! This plugin helps engineering leaders manage teams more effectively.
 

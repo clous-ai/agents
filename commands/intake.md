@@ -38,12 +38,12 @@ Launch interactive wizard to create structured hiring intake document.
 
 6. **Generate output**:
    - Save JSON to `intake-{role}-{date}.json`
-   - Validate with developer-hiring-intake skill
+   - Validate with hreng-hire-intake skill
    - Present next steps
 
 ## Tips
 
-- Use developer-hiring-intake skill for guidance
-- Validate output with `scripts/validate-intake.py`
+- Use hreng-hire-intake skill for guidance
+- Validate output with `skills/hreng-hire-intake/scripts/validate-intake.py`
 - Share intake with recruiter and hiring manager
-- Use output as input for /clous:strategy command
+- Use output as input for the `hreng-hiring` agent

@@ -1,0 +1,44 @@
+name: Validate Plugin
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate plugin.json
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('.claude-plugin/plugin.json')
+          data = json.loads(path.read_text())
+          assert data.get('name'), 'plugin.json missing name'
+          assert data.get('version'), 'plugin.json missing version'
+          PY
+
+      - name: Validate skills structure
+        run: |
+          bash scripts/validate-plugin.sh
+
+      - name: Validate skill names
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          names = []
+          for p in Path('skills').glob('*/SKILL.md'):
+            text = p.read_text().splitlines()
+            name = next((l.split(':',1)[1].strip() for l in text if l.startswith('name: ')), None)
+            if not name:
+              raise SystemExit(f'Missing name in {p}')
+            if not name.startswith('hreng-'):
+              raise SystemExit(f'Invalid skill prefix in {p}: {name}')
+            names.append(name)
+          if len(names) != len(set(names)):
+            raise SystemExit('Duplicate skill names found')
+          PY

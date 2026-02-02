@@ -1,27 +1,43 @@
 # Changelog
 
-All notable changes to the Clous Engineering Management Plugin will be documented in this file.
+All notable changes to the Clous HR Engineering Plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-02-02
+
+### Breaking
+
+- Renamed skills to `hreng-*` prefixes:
+  - `developer-hiring-intake` → `hreng-hire-intake`
+  - `developer-assessment-evaluator` → `hreng-hire-eval`
+  - `developer-onboarding-30-60-90` → `hreng-onboard-306090`
+  - `developer-career-ladder` → `hreng-ladder`
+  - `developer-skills-inventory` → `hreng-skills`
+  - `developer-performance-diagnostic` → `hreng-perf-diagnose`
+  - `developer-burnout-diagnose` → `hreng-burnout`
+- Removed skills (now handled inside agents): `developer-recruiting-strategy`, `developer-interview-loop-design`, `developer-feedback-collector`, `developer-pip-designer`, `developer-headcount-planner`
+- Replaced autonomous validators with orchestrator agents: `hreng-hiring`, `hreng-performance`, `hreng-org`
+
+### Added
+
+- Remote MCP server declarations for `clous-hr` and `clous-employee`
+- Standardized skill skeleton: `examples/`, `templates/`, `references.md`
+- Docs: `docs/NAMING.md`, `docs/PRIVACY.md`, `docs/QUICKSTART.md`, `docs/ARCHITECTURE.md`
 
 ## [0.1.0] - 2026-01-22
 
 ### Added
 
 **Skills (12):**
-- `developer-hiring-intake` - Structured hiring intake → JSON
-- `developer-recruiting-strategy` - Scorecard, sourcing plan, execution
-- `developer-interview-loop-design` - Competency-based interview loops
-- `developer-assessment-evaluator` - Evaluate assessments, detect trivia over-indexing
-- `developer-onboarding-30-60-90` - New hire onboarding plans with measurable outcomes
-- `developer-feedback-collector` - Structured feedback prompts + synthesis
-- `developer-pip-designer` - Fair, legal-safe Performance Improvement Plans
-- `developer-career-ladder` - Engineering levels, competencies, promotion packets
-- `developer-skills-inventory` - Team skills matrix + gap analysis
-- `developer-performance-diagnostic` - Performance pattern detection
-- `developer-burnout-diagnose` - Workload and burnout analysis via git/metrics
-- `developer-headcount-planner` - Capacity modeling + hiring recommendations
+- `hreng-hire-intake` - Structured hiring intake → JSON
+- `hreng-hire-eval` - Evaluate assessments, detect trivia over-indexing
+- `hreng-onboard-306090` - New hire onboarding plans with measurable outcomes
+- `hreng-ladder` - Engineering levels, competencies, promotion packets
+- `hreng-skills` - Team skills matrix + gap analysis
+- `hreng-perf-diagnose` - Performance pattern detection
+- `hreng-burnout` - Workload and burnout analysis via git/metrics
 
 **Commands (6):**
 - `/clous:intake` - Interactive hiring intake wizard
@@ -31,11 +47,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `/clous:health-check` - Team health diagnostics
 - `/clous:onboard` - 30/60/90 day onboarding plan creator
 
-**Agents (4):**
-- `job-description-reviewer` - Analyzes JDs for bias, legal compliance, competitiveness
-- `interview-rubric-validator` - Validates rubrics for consistency and compliance
-- `performance-data-analyzer` - Detects burnout and performance patterns from data
-- `compensation-benchmarker` - Researches market compensation using web search
+**Agents (3):**
+- `hreng-hiring` - Orchestrates hiring intake, strategy, loop, and evaluation
+- `hreng-performance` - Orchestrates performance diagnosis and intervention plans
+- `hreng-org` - Orchestrates skills inventory, ladders, and headcount planning
 
 **Infrastructure:**
 - Hooks for legal language validation, metrics logging, skill suggestions
@@ -57,7 +72,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Qualitative frameworks:** Competency models, interview rubrics, feedback synthesis
 - **Progressive disclosure:** Lean SKILL.md files with detailed references/
 - **Interactive workflows:** Multi-step commands using AskUserQuestion
-- **Proactive agents:** Auto-trigger on relevant user contexts
+- **Agent orchestrators:** Multi-step workflows with standardized templates
 - **Evidence-based:** Templates based on industry best practices and research
 
 ### Security
@@ -89,6 +104,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Version History
 
+- **1.0.0 (2026-02-02):** Breaking rename to `hreng-*`, new orchestrator agents, MCP server declarations
 - **0.1.0 (2026-01-22):** Initial release with 12 skills, 6 commands, 4 agents
 
 ---

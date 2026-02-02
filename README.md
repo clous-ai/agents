@@ -1,36 +1,31 @@
-# Clous Engineering Management Plugin
+# Clous HR Engineering Plugin
 
 > Comprehensive engineering management toolkit for the complete employee lifecycle - from hiring to performance management.
 
 ## Overview
 
-The Clous Engineering Management Plugin is a professional toolkit for engineering leaders, helping them navigate the complete employee lifecycle with evidence-based practices, legal compliance, and structured frameworks.
+The Clous HR Engineering Plugin is a professional toolkit for engineering leaders, helping them navigate the complete employee lifecycle with evidence-based practices, legal compliance, and structured frameworks.
 
 ## Features
 
 ### 🎯 Core Capabilities
 
-- **Talent Acquisition**: Structured hiring intake, recruiting strategy, interview design, and assessment evaluation
-- **Onboarding & Development**: 30/60/90 plans, career ladders, and structured feedback collection
-- **Performance Management**: Performance diagnostics, PIPs, and burnout detection
-- **Team Planning**: Headcount planning, capacity modeling, and skills inventory
+- **Talent Acquisition**: Structured hiring intake, interview planning, and assessment evaluation
+- **Onboarding & Development**: 30/60/90 plans, career ladders, and skills inventory
+- **Performance Management**: Performance diagnostics, feedback/PIP planning, and burnout detection
+- **Org Planning**: Headcount planning and capacity modeling (via agents)
 
-### 📋 Skills (11 comprehensive workflows)
+### 📋 Skills (7 comprehensive workflows)
 
 | Skill | Purpose |
 |-------|---------|
-| `developer-hiring-intake` | Structured hiring intake → JSON |
-| `developer-recruiting-strategy` | Define role scorecard, sourcing plan |
-| `developer-interview-loop-design` | Build interview loop by competency |
-| `developer-assessment-evaluator` | Evaluate assessments, detect trivia over-indexing |
-| `developer-onboarding-30-60-90` | Generate role-specific onboarding plans |
-| `developer-feedback-collector` | Structured feedback prompts + synthesis |
-| `developer-pip-designer` | Fair, legal-safe PIP plans |
-| `developer-career-ladder` | Define levels, competencies, promotion packets |
-| `developer-skills-inventory` | Team skills inventory and gap analysis |
-| `developer-performance-diagnostic` | Performance pattern analysis |
-| `developer-burnout-diagnose` | Workload and burnout pattern detection |
-| `developer-headcount-planner` | Capacity modeling and hiring plans |
+| `hreng-hire-intake` | Structured hiring intake → JSON |
+| `hreng-hire-eval` | Evaluate assessments, detect trivia over-indexing |
+| `hreng-onboard-306090` | Generate role-specific onboarding plans |
+| `hreng-ladder` | Define levels, competencies, promotion packets |
+| `hreng-skills` | Team skills inventory and gap analysis |
+| `hreng-perf-diagnose` | Performance pattern analysis |
+| `hreng-burnout` | Workload and burnout pattern detection |
 
 ### ⚡ Commands (6 interactive wizards)
 
@@ -41,12 +36,11 @@ The Clous Engineering Management Plugin is a professional toolkit for engineerin
 - `/clous:health-check` - Run team health diagnostics
 - `/clous:onboard` - Create 30/60/90 plan for new hire
 
-### 🤖 Agents (4 autonomous validators)
+### 🤖 Agents (3 orchestrators)
 
-- `job-description-reviewer` - Analyze JDs for bias, clarity, competitiveness
-- `interview-rubric-validator` - Check rubrics for consistency and legal compliance
-- `performance-data-analyzer` - Detect patterns in team performance/burnout
-- `compensation-benchmarker` - Research and validate compensation ranges
+- `hreng-hiring` - Intake → strategy → interview loop → evaluation
+- `hreng-performance` - Diagnose performance + feedback/PIP planning
+- `hreng-org` - Skills inventory + ladder alignment + headcount plan
 
 ### 🔧 Hooks (3 automated checks)
 
@@ -64,7 +58,7 @@ claude --plugin-dir ./agents
 
 # Or install permanently
 cd ~/.claude/plugins
-git clone https://github.com/clousai/agents.git clous-eng-mgmt
+git clone https://github.com/clousai/agents.git clous-hreng
 ```
 
 ### As Agent Skills (NPM)
@@ -75,7 +69,7 @@ npx skills add clousai/agents
 
 ## Configuration
 
-Create a `.claude/clous-eng-mgmt.local.md` file to customize for your team:
+Create a `.claude/clous-hreng.local.md` file to customize for your team:
 
 ```yaml
 ---
@@ -154,7 +148,7 @@ Additional team context:
 
 # Analyze patterns
 # (Just mention "I'm worried about team burnout")
-# → performance-data-analyzer agent triggers automatically
+# → hreng-burnout skill runs
 
 # Generate review packets
 /clous:review-packet
@@ -196,15 +190,17 @@ claude --plugin-dir .
 agents/
 ├── .claude-plugin/
 │   └── plugin.json          # Plugin manifest
-├── skills/                   # 12 comprehensive skills
-│   ├── developer-hiring-intake/
+├── skills/                   # 7 comprehensive skills
+│   ├── hreng-hire-intake/
 │   │   ├── SKILL.md         # Main instructions
 │   │   ├── references/      # Detailed legal/framework docs
+│   │   ├── references.md    # Reference index
+│   │   ├── examples/        # Example inputs/outputs
 │   │   ├── templates/       # JSON schemas, templates
 │   │   └── scripts/         # Validation scripts
 │   └── ...
 ├── commands/                 # 6 interactive wizards
-├── agents/                   # 4 autonomous validators
+├── agents/                   # 3 orchestrators
 ├── hooks/
 │   └── hooks.json           # Event-driven automation
 └── scripts/                 # Shared utilities

@@ -24,7 +24,7 @@ Create fair, legal-safe Performance Improvement Plans.
    - Impact on team/product
    - Prior feedback attempts
 
-2. **Set improvement goals** using developer-pip-designer skill:
+2. **Set improvement goals** using the `hreng-performance` agent:
    - Specific, measurable objectives
    - Clear success criteria
    - Realistic timeline (60-90 days)

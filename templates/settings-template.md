@@ -1,6 +1,6 @@
-# Clous Engineering Management Plugin - Team Settings Template
+# Clous HR Engineering Plugin - Team Settings Template
 
-Copy this file to `.claude/clous-eng-mgmt.local.md` in your project root and customize for your team.
+Copy this file to `.claude/clous-hreng.local.md` in your project root and customize for your team.
 
 ```markdown
 ---

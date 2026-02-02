@@ -31,7 +31,7 @@
       "hooks": [
         {
           "type": "prompt",
-          "prompt": "If the user's message mentions hiring, interviews, PIPs, feedback, burnout, onboarding, performance reviews, or headcount planning, consider suggesting relevant /clous:* commands or skills from the clous-eng-mgmt plugin.",
+          "prompt": "If the user's message mentions hiring, interviews, PIPs, feedback, burnout, onboarding, performance reviews, or headcount planning, consider suggesting relevant /clous:* commands or agents from the clous-hreng plugin.",
           "timeout": 5
         }
       ]
