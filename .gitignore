@@ -6,6 +6,9 @@
 logs/
 *.log
 
+# Local docs output
+docs/
+
 # Python
 __pycache__/
 *.py[cod]
