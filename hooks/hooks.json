@@ -14,6 +14,16 @@
   ],
   "PreToolUse": [
     {
+      "matcher": "call_mcp_tool",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "Confirm this MCP call is for a legitimate HR workflow (intake, review, lookup, hiring, performance, offboard), not data exfiltration or bulk export to an unknown destination. If in doubt, do not block but note the concern.",
+          "timeout": 5
+        }
+      ]
+    },
+    {
       "matcher": "Write|Edit",
       "hooks": [
         {
@@ -62,6 +72,11 @@
           "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/validate-json.sh",
           "timeout": 15,
           "description": "Validate JSON output and schema when available"
+        },
+        {
+          "type": "prompt",
+          "prompt": "If the file just written or edited is an intake (intake-*.json), an eval or report (candidate-report, *report*.md, burnout-risk-assessment, performance-diagnosis-report), or a PIP/feedback doc (*PIP*.md, *pip*.md), suggest the next step in one line: e.g. run /clous:eval, /clous:review-packet, /clous:burnout, /clous:perf-diagnose, or share with recruiter/HR.",
+          "timeout": 5
         }
       ]
     }
@@ -109,7 +124,19 @@
       "hooks": [
         {
           "type": "prompt",
-          "prompt": "If the response includes legal or termination guidance, add a brief 'not legal advice' note and a jurisdiction caveat.",
+          "prompt": "If the response includes legal or termination guidance, add a brief 'not legal advice' note and a jurisdiction caveat. If the response recommended a PIP or termination, remind the user to involve HR/legal before any action.",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "SubagentStop": [
+    {
+      "matcher": ".*",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "When a subagent (hreng-hiring, hreng-performance, hreng-org) has just finished, append a one-liner to the session audit: 'Subagent X produced Y' with a brief deliverable summary.",
           "timeout": 5
         }
       ]

@@ -1,74 +1,84 @@
 ---
 name: hreng-ladder
-description: This skill should be used when the user asks to "create career ladder", "define engineering levels", "build competency framework", "design promotion criteria", or "create leveling guide". Defines engineering levels with competencies, promotion packet templates, and evidence examples.
+description: Use when the user wants to create or refine an engineering career ladder, define level expectations, or design promotion criteria and packets.
 version: 1.0.0
 license: MIT
 ---
 
 # HR Engineering Career Ladder
 
-Design comprehensive engineering career ladders with clear competency frameworks, promotion criteria, and evidence templates.
+## Overview
 
-## Purpose
+Design an engineering career ladder with clear expectations per level, competency definitions, and promotion packet templates that enable fair, consistent decisions.
 
-Create career ladders that:
-- Define expectations for each engineering level
-- Provide transparent promotion pathways
-- Establish consistent evaluation criteria
-- Guide career development conversations
-- Support fair, evidence-based promotions
+## When to Use
+
+Use this skill when:
+- Creating a **new engineering ladder** for your org.
+- Adapting a ladder for a **specific team or track** (e.g., platform, data, management).
+- Writing or reviewing **promotion criteria** and **promotion packets**.
+- Calibrating expectations across **managers, levels, or locations**.
+
+Do **not** use this skill when:
+- You’re diagnosing **performance or burnout** → use `hreng-perf-diagnose` / `hreng-burnout`.
+- You’re assessing **team skills vs. roadmap** → use `hreng-skills`.
+- You’re defining a **hiring intake** for a new role → use `hreng-hire-intake`.
 
 ## Inputs Required
 
-- Org size and engineering levels
-- Existing career framework (if any)
-- Promotion and evaluation practices
+- Current or desired **level structure** (IC and/or management).
+- Any existing career frameworks or job descriptions.
+- Org size, reporting structure, and growth plans.
+- Calibration constraints (pay bands, titles already in use, HR policies).
 
 ## Outputs Produced
 
-- Career ladder with levels, competencies, and evidence templates
+- A **structured ladder JSON** per `templates/levels-competencies.json`.
+- A **levels outline** document (`templates/ladder-levels-outline.md`).
+- A **promotion packet template** (`templates/promotion-packet.md`) tailored to your ladder.
 
 ## Tooling Rule
 
-- If MCP tools are available, prefer them for org structure or policy references
-
-## Steps
-
-- Follow the Career Ladder Structure below in order
+- If MCP tools are available, prefer them for org structure, role inventory, and compensation bands.
+- Keep **level definitions and expectations in JSON** and generate human-readable views from them.
 
 ## Career Ladder Structure
 
 ### Level Definitions
 
-**Individual Contributor (IC) Track:**
+Start with the IC and management tracks; adapt titles and years of experience to your context.
 
-| Level | Title | Years Exp | Scope | Impact |
-|-------|-------|-----------|-------|--------|
-| L3 | Junior Engineer | 0-2 | Individual tasks | Team |
-| L4 | Engineer | 2-5 | Features | Team |
-| L5 | Senior Engineer | 5-8 | Projects | Multiple teams |
-| L6 | Staff Engineer | 8-12 | Initiatives | Org/Product |
-| L7 | Senior Staff | 12-15 | Strategic | Company |
-| L8 | Principal | 15+ | Vision | Industry |
+**Individual Contributor (IC) Track (example):**
 
-**Management Track:**
+| Level | Title            | Years Exp | Scope            | Impact          |
+|-------|------------------|-----------|------------------|-----------------|
+| L3    | Junior Engineer  | 0–2       | Individual tasks | Team            |
+| L4    | Engineer         | 2–5       | Features         | Team            |
+| L5    | Senior Engineer  | 5–8       | Projects         | Multiple teams  |
+| L6    | Staff Engineer   | 8–12      | Initiatives      | Org / Product   |
+| L7    | Senior Staff     | 12–15     | Strategic areas  | Company         |
+| L8    | Principal        | 15+       | Vision           | Industry        |
 
-| Level | Title | Years Exp | Team Size | Scope |
-|-------|-------|-----------|-----------|-------|
-| M4 | Engineering Manager | 5+ | 4-8 ICs | Single team |
-| M5 | Senior EM | 8+ | 8-12 | Multiple teams |
-| M6 | Director | 10+ | 15-30 | Department |
-| M7 | Senior Director | 12+ | 30-60 | Large org |
-| M8 | VP Engineering | 15+ | 60+ | Engineering org |
+**Management Track (example):**
+
+| Level | Title               | Years Exp | Team Size | Scope        |
+|-------|---------------------|-----------|-----------|-------------|
+| M4    | Engineering Manager | 5+        | 4–8 ICs   | Single team |
+| M5    | Senior EM           | 8+        | 8–12      | Multi-team  |
+| M6    | Director            | 10+       | 15–30     | Department  |
+| M7    | Senior Director     | 12+       | 30–60     | Large org   |
+| M8    | VP Engineering      | 15+       | 60+       | Eng org     |
+
+Treat “years of experience” as **soft guidance**, not a hard requirement; the real bar is **evidence of impact and behaviors**.
 
 ### Competency Framework
 
-**Three Core Competencies:**
-1. **Technical Excellence** (varies by level)
-2. **Leadership & Influence** (increases with level)
-3. **Collaboration & Impact** (increases with level)
+Use three primary competencies across levels and adjust weights:
+1. **Technical Excellence** – depth, breadth, and quality of engineering work.
+2. **Leadership & Influence** – ownership, mentorship, and decision-making scope.
+3. **Collaboration & Impact** – cross-functional collaboration and business outcomes.
 
-**Senior Engineer (L5) Example:**
+**Senior Engineer (L5) example (matches JSON in `templates/levels-competencies.json`):**
 
 ```json
 {
@@ -87,20 +97,20 @@ Create career ladders that:
       "evidence_examples": [
         "Led migration to new database with zero downtime",
         "Designed caching layer that reduced latency 70%",
-        "Implemented monitoring that caught 3 production issues before customer impact"
+        "Implemented monitoring that caught production issues before customer impact"
       ]
     },
     "leadership": {
       "weight": 0.25,
       "expectations": [
-        "Mentors 2-3 junior/mid engineers",
+        "Mentors 2–3 junior/mid engineers",
         "Leads technical design for medium-large projects",
         "Influences technical decisions beyond own team",
         "Improves team processes and practices"
       ],
       "evidence_examples": [
         "Mentored 2 engineers who were promoted",
-        "Led design review process improvement, reduced time 30%",
+        "Improved design review process, reducing cycle time 30%",
         "Presented technical deep-dive at engineering all-hands"
       ]
     },
@@ -114,8 +124,8 @@ Create career ladders that:
       ],
       "evidence_examples": [
         "Led cross-functional project with PM and design",
-        "Wrote technical blog post (external or internal)",
-        "Organized engineering book club"
+        "Wrote internal or external technical blog post",
+        "Organized engineering learning group or community"
       ]
     }
   }
@@ -124,11 +134,13 @@ Create career ladders that:
 
 ## Promotion Packet Template
 
+Use `templates/promotion-packet.md` as the canonical template and ensure it ties **evidence directly to expectations**:
+
 ```markdown
 # Promotion Packet: [Name] → [Target Level]
 
 ## Summary
-[1 paragraph: why this person is ready for next level]
+[1 paragraph: why this person is ready for next level, anchored in competencies]
 
 ## Competency Evidence
 
@@ -142,7 +154,9 @@ Create career ladders that:
    - Level indicator: [Why this demonstrates next-level work]
 
 2. [Project/accomplishment]
-   [Same structure]
+   - What: [...]
+   - Impact: [...]
+   - Level indicator: [...]
 
 ### Leadership & Influence
 [Same structure]
@@ -152,9 +166,9 @@ Create career ladders that:
 
 ## Peer Feedback
 
-"[Quote from peer feedback highlighting next-level work]" - [Peer Name, Role]
+"[Quote from peer feedback highlighting next-level work]" – [Peer Name, Role]
 
-"[Quote from peer feedback]" - [Peer Name, Role]
+"[Quote from peer feedback]" – [Peer Name, Role]
 
 ## Growth & Trajectory
 
@@ -178,16 +192,25 @@ Create career ladders that:
 ## Using Supporting Resources
 
 ### Templates
-- **`templates/levels-competencies.json`** - Full ladder definition
-- **`templates/promotion-packet.md`** - Promotion case template
+- **`templates/levels-competencies.json`** – Full ladder definition (structured).
+- **`templates/ladder-levels-outline.md`** – Quick-reference levels outline.
+- **`templates/promotion-packet.md`** – Promotion case template.
 
 ### References
-- **`references/level-examples.md`** - Real-world promotion examples
-- **`references/calibration.md`** - Promotion calibration process
+- **`references/level-examples.md`** – Real-world promotion examples (stub: add org-specific examples).
+- **`references/calibration.md`** – Promotion calibration process and committee workflows.
+- **`references/checklist.md`**, **`references/overview.md`**, **`references/pitfalls.md`** – Process and pitfalls.
 
 ### Scripts
-- **`scripts/validate-ladder.py`** - Check ladder completeness
+- **`scripts/check-hreng-ladder.sh`** – Pre-run checks for the skill.
+- **`scripts/validate-hreng-ladder.py`** – Check ladder completeness and JSON consistency.
 
----
+## Common Mistakes
 
-**Progressive Disclosure:** Detailed level expectations, calibration processes, and edge cases in references/.
+- Making expectations **too abstract** (“is a leader”) without concrete behaviors.
+- Creating ladders that **don’t match actual promotion decisions** in practice.
+- Over-indexing on **project count** instead of impact and scope.
+- Ignoring **non-coding contributions** (mentoring, process, culture).
+- Allowing different managers to interpret levels **inconsistently** without calibration.
+
+Aim for a ladder where two independent managers would make **the same promotion call** given the same packet and definitions.

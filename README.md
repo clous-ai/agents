@@ -15,7 +15,7 @@ The Clous HR Engineering Plugin is a professional toolkit for engineering leader
 - **Performance Management**: Performance diagnostics, feedback/PIP planning, and burnout detection
 - **Org Planning**: Headcount planning and capacity modeling (via agents)
 
-### 📋 Skills (7 comprehensive workflows)
+### 📋 Skills (10 workflows)
 
 | Skill | Purpose |
 |-------|---------|
@@ -26,10 +26,20 @@ The Clous HR Engineering Plugin is a professional toolkit for engineering leader
 | `hreng-skills` | Team skills inventory and gap analysis |
 | `hreng-perf-diagnose` | Performance pattern analysis |
 | `hreng-burnout` | Workload and burnout pattern detection |
+| `hreng-1-1-prep` | 1:1 agenda and talking points from feedback/goals |
+| `hreng-offboard` | Exit checklist, handoff doc, access revoke |
+| `hreng-router` | Command ↔ skill mapping (when to use what) |
 
-### ⚡ Commands (6 interactive wizards)
+### ⚡ Commands (13)
 
 - `/clous:intake` - Launch hiring intake wizard
+- `/clous:eval` - Evaluate candidate packet / rubric / assessment
+- `/clous:burnout` - Assess burnout risk (person/team)
+- `/clous:skills-gap` - Build skills matrix and gap analysis
+- `/clous:perf-diagnose` - Diagnose performance (person/team)
+- `/clous:ladder` - Define/update ladder and level definitions
+- `/clous:1-1-prep` - 1:1 agenda and talking points
+- `/clous:offboard` - Exit checklist and handoff
 - `/clous:feedback-round` - Initiate team feedback collection
 - `/clous:review-packet` - Generate promotion/review documentation
 - `/clous:pip` - Start PIP workflow
@@ -42,11 +52,14 @@ The Clous HR Engineering Plugin is a professional toolkit for engineering leader
 - `hreng-performance` - Diagnose performance + feedback/PIP planning
 - `hreng-org` - Skills inventory + ladder alignment + headcount plan
 
-### 🔧 Hooks (3 automated checks)
+### 🔧 Hooks
 
-- **PreToolUse**: Validate legal language in PIPs/feedback documents
-- **PostToolUse**: Log engineering metrics analysis
-- **UserPromptSubmit**: Suggest relevant management tools
+- **PreToolUse**: MCP legitimacy check (HR workflow vs exfil); validate legal language in PIPs/feedback; PII guard; guard destructive Bash
+- **PostToolUse**: After Write/Edit of intake/eval/report/PIP → suggest next command; log metrics; validate JSON
+- **UserPromptSubmit**: Suggest relevant /clous commands
+- **SubagentStop**: Append one-liner to session audit (Subagent X produced Y)
+- **Stop**: Legal/termination caveat; PIP/termination reminder to involve HR/legal
+- **SessionStart** / **SessionEnd** / **PreCompact**: Session and compaction behavior
 
 ## Installation
 

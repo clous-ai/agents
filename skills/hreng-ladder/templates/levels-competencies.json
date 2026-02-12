@@ -1,0 +1,34 @@
+{
+  "$schema": "https://clous.app/schemas/hreng-ladder-levels-competencies.json",
+  "track": "IC | Management | Dual",
+  "levels": [
+    {
+      "level": "L3",
+      "title": "Junior Engineer",
+      "summary": "Short description of scope and expectations",
+      "years_experience": "0-2",
+      "scope": "Individual tasks",
+      "impact": "Team",
+      "competencies": {
+        "technical": {
+          "weight": 0.6,
+          "expectations": [
+            "Writes maintainable code with guidance",
+            "Understands team codebase in assigned area"
+          ],
+          "evidence_examples": []
+        },
+        "leadership": {
+          "weight": 0.2,
+          "expectations": [],
+          "evidence_examples": []
+        },
+        "collaboration": {
+          "weight": 0.2,
+          "expectations": [],
+          "evidence_examples": []
+        }
+      }
+    }
+  ]
+}

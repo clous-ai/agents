@@ -21,8 +21,8 @@ fi
 SKILL_COUNT=$(find skills -name "SKILL.md" | wc -l | tr -d ' ')
 echo "✅ Found $SKILL_COUNT skills"
 
-if [ "$SKILL_COUNT" -ne 7 ]; then
-    echo "⚠️  Expected 7 skills, found $SKILL_COUNT"
+if [ "$SKILL_COUNT" -ne 10 ]; then
+    echo "⚠️  Expected 10 skills, found $SKILL_COUNT"
     WARNINGS=$((WARNINGS + 1))
 fi
 
