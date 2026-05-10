@@ -1,0 +1,44 @@
+{
+  "name": "clous-agent-company",
+  "interface": {
+    "displayName": "Clous Agent Company"
+  },
+  "plugins": [
+    {
+      "name": "clous-development",
+      "source": {
+        "source": "local",
+        "path": "./clous-development"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "clous-use",
+      "source": {
+        "source": "local",
+        "path": "./clous-use"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "clous-hr",
+      "source": {
+        "source": "local",
+        "path": "./clous-hr"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Human Resources"
+    }
+  ]
+}

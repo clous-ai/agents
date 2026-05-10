@@ -1,0 +1,32 @@
+{
+  "name": "clous-hr",
+  "version": "2.0.0",
+  "description": "Comprehensive people operations plugin for hiring, onboarding, career paths, performance, change management, reporting, and HR/legal workflows.",
+  "author": {
+    "name": "Clous AI",
+    "email": "engineering@clous.app",
+    "url": "https://www.clous.ai"
+  },
+  "homepage": "https://docs.clous.ai/hr",
+  "repository": "https://github.com/clous-ai/plugins",
+  "license": "MIT",
+  "keywords": ["people-operations", "hiring", "performance", "onboarding", "career-development", "feedback", "people-management", "hr-tech"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Clous HR",
+    "shortDescription": "Run people operations workflows with structured HR skills.",
+    "longDescription": "People operations plugin for hiring pipelines, interview assessments, onboarding, career paths, capability planning, performance diagnosis, workload health, change management, organizational architecture, people reporting, legal HR, and offboarding.",
+    "developerName": "Clous AI",
+    "category": "Human Resources",
+    "capabilities": ["Read", "Write", "Bash"],
+    "websiteURL": "https://docs.clous.ai/hr",
+    "privacyPolicyURL": "https://www.clous.ai/privacy",
+    "termsOfServiceURL": "https://www.clous.ai/terms",
+    "defaultPrompt": [
+      "Use Clous HR to build a hiring pipeline for a new role.",
+      "Use Clous HR to diagnose team workload health and produce a mitigation plan."
+    ]
+  }
+}

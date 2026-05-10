@@ -1,0 +1,23 @@
+{
+  "name": "clous-development",
+  "version": "2.0.0",
+  "description": "Developer plugin for building production integrations with Clous through the SDKs, CLI, API, remote MCP, OAuth, A2A, and webhooks.",
+  "author": {
+    "name": "Clous AI",
+    "email": "engineering@clous.app",
+    "url": "https://www.clous.ai"
+  },
+  "homepage": "https://docs.clous.ai/developers",
+  "repository": "https://github.com/clous-ai/plugins",
+  "license": "MIT",
+  "keywords": ["clous", "sdk", "api", "cli", "mcp", "oauth", "a2a", "webhooks"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Clous Development",
+    "shortDescription": "Build Clous integrations with SDKs, API, CLI, MCP, OAuth, and A2A.",
+    "developerName": "Clous AI",
+    "category": "Developer Tools"
+  }
+}

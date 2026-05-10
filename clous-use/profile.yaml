@@ -1,0 +1,18 @@
+name: clous-use
+display_name: Clous Use
+owner: Clous AI
+audience:
+  - external-ai-agents
+  - agent-operators
+  - customer-ops
+surfaces:
+  - codex
+  - claude
+  - cursor
+capabilities:
+  - cli-use
+  - mcp-use
+  - api-use
+  - agent-runs
+  - object-management
+  - knowledge-retrieval

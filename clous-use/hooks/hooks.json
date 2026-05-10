@@ -1,0 +1,24 @@
+{
+  "PreToolUse": [
+    {
+      "matcher": "call_mcp_tool",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "For Clous MCP tools, prefer read/discovery first. If the call exports data or mutates records, confirm purpose, destination, and user authorization.",
+          "timeout": 5
+        }
+      ]
+    },
+    {
+      "matcher": "Write|Edit|Bash",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "Do not write Clous API keys, OAuth tokens, employee records, candidate records, or webhook secrets into repo files or command output.",
+          "timeout": 5
+        }
+      ]
+    }
+  ]
+}

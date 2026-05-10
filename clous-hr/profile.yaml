@@ -1,0 +1,24 @@
+name: clous-hr
+display_name: Clous HR
+owner: Clous AI
+audience:
+  - people-teams
+  - engineering-leaders
+  - hiring-managers
+  - hr-business-partners
+surfaces:
+  - codex
+  - claude
+  - cursor
+capabilities:
+  - hiring
+  - interview-assessments
+  - onboarding
+  - career-path
+  - capability-planning
+  - performance
+  - workload-health
+  - change-management
+  - organizational-architecture
+  - people-reporting
+  - legal-hr

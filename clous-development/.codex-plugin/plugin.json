@@ -1,0 +1,32 @@
+{
+  "name": "clous-development",
+  "version": "2.0.0",
+  "description": "Developer plugin for building production integrations with Clous through the SDKs, CLI, API, remote MCP, OAuth, A2A, and webhooks.",
+  "author": {
+    "name": "Clous AI",
+    "email": "engineering@clous.app",
+    "url": "https://www.clous.ai"
+  },
+  "homepage": "https://docs.clous.ai/developers",
+  "repository": "https://github.com/clous-ai/plugins",
+  "license": "MIT",
+  "keywords": ["clous", "sdk", "api", "cli", "mcp", "oauth", "a2a", "webhooks"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Clous Development",
+    "shortDescription": "Build Clous integrations with SDKs, API, CLI, MCP, OAuth, and A2A.",
+    "longDescription": "A production developer pack for implementing Clous integrations, including Python and TypeScript SDKs, protocol skills, commands, agents, hooks, and contract validation.",
+    "developerName": "Clous AI",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write", "Bash"],
+    "websiteURL": "https://docs.clous.ai/developers",
+    "privacyPolicyURL": "https://www.clous.ai/privacy",
+    "termsOfServiceURL": "https://www.clous.ai/terms",
+    "defaultPrompt": [
+      "Use Clous Development to build a production API integration.",
+      "Use Clous Development to validate my Clous SDK, MCP, OAuth, and A2A setup."
+    ]
+  }
+}

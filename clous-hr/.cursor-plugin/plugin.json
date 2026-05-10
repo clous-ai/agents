@@ -1,0 +1,15 @@
+{
+  "name": "clous-hr",
+  "version": "2.0.0",
+  "description": "Cursor-compatible manifest for the Clous HR people operations plugin.",
+  "publisher": "Clous AI",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "commands": "./commands/",
+  "agents": "./agents/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Clous HR",
+    "category": "Human Resources"
+  }
+}

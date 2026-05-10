@@ -1,27 +1,18 @@
-# Quickstart
+# Docs Quickstart
 
-## Install
-
-```bash
-claude --plugin-dir .
-```
-
-## Configure
+1. Choose the plugin:
+   - `clous-development` for integration work.
+   - `clous-use` for external agent operation.
+   - `clous-hr` for people operations.
+2. Validate the marketplace:
 
 ```bash
-cp templates/settings-template.md .claude/clous-hreng.local.md
+python scripts/validate_plugins.py
 ```
 
-## Try It
+3. For SDK work, start with:
 
 ```bash
-/clous:intake
-/clous:onboard
-/clous:health-check
+cd clous-development/sdk/python
+PYTHONPATH=src python -m clous_sdk.cli --help
 ```
-
-## Orchestrator Agents
-
-- `hreng-hiring`: intake → strategy → interview loop → evaluation
-- `hreng-performance`: diagnosis → feedback/PIP plan
-- `hreng-org`: skills inventory → ladder alignment → headcount plan

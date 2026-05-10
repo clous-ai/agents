@@ -1,0 +1,19 @@
+name: clous-development
+display_name: Clous Development
+owner: Clous AI
+audience:
+  - developers
+  - integration engineers
+  - agent platform teams
+surfaces:
+  - codex
+  - claude
+  - cursor
+capabilities:
+  - sdk
+  - cli
+  - api
+  - oauth
+  - remote-mcp
+  - a2a
+  - webhooks

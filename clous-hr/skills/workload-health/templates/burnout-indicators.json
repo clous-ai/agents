@@ -1,0 +1,44 @@
+{
+  "$schema": "https://clous.app/schemas/workload-health-indicators.json",
+  "employee": "Name or team identifier",
+  "assessment_period": {
+    "start_date": "YYYY-MM-DD",
+    "end_date": "YYYY-MM-DD"
+  },
+  "git_activity": {
+    "after_hours_commit_percentage": 0,
+    "weekend_commit_percentage": 0,
+    "late_night_spikes": false,
+    "commit_volume_trend": "increasing | stable | decreasing",
+    "notes": ""
+  },
+  "oncall_load": {
+    "incidents_per_week": 0,
+    "after_hours_pages_per_shift": 0,
+    "rotation_frequency_days": 0,
+    "average_time_to_resolve_hours": 0,
+    "uneven_rotation_flag": false,
+    "notes": ""
+  },
+  "workload_distribution": {
+    "prs_to_review_per_week": 0,
+    "concurrent_projects": 0,
+    "meeting_hours_per_week": 0,
+    "context_switches_per_week": 0,
+    "notes": ""
+  },
+  "qualitative_signals": [
+    {
+      "source": "1:1 | engagement_survey | peer_feedback | other",
+      "summary": "",
+      "severity": "low | medium | high"
+    }
+  ],
+  "overall_indicator_assessment": {
+    "risk_level": "low | medium | high",
+    "primary_drivers": [
+      ""
+    ],
+    "comments": ""
+  }
+}

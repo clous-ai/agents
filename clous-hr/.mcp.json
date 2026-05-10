@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "clous-hr": {
+      "type": "http",
+      "url": "https://mcp.clous.app/hr"
+    },
+    "clous-employee": {
+      "type": "http",
+      "url": "https://mcp.clous.app/employee"
+    }
+  }
+}

@@ -1,33 +1,24 @@
 {
-  "name": "clous-hreng",
-  "version": "1.0.0",
-  "description": "Comprehensive engineering management toolkit for the complete employee lifecycle - from hiring to performance management",
+  "name": "clous-agent-company",
+  "version": "2.0.0",
+  "description": "Company marketplace for Clous plugins across development, platform use, and HR operations.",
   "author": {
     "name": "Clous AI",
     "email": "engineering@clous.app",
-    "url": "https://www.clousai.com"
+    "url": "https://www.clous.ai"
   },
-  "homepage": "https://github.com/clousai/agents",
-  "repository": "https://github.com/clousai/agents",
+  "homepage": "https://docs.clous.ai/plugins",
+  "repository": "https://github.com/clous-ai/plugins",
   "license": "MIT",
-  "keywords": [
-    "engineering-management",
-    "hiring",
-    "performance",
-    "onboarding",
-    "career-development",
-    "feedback",
-    "people-management",
-    "hr-tech"
-  ],
-  "mcpServers": {
-    "clous-hr": {
-      "type": "http",
-      "url": "https://mcp.clous.app/hr"
-    },
-    "clous-employee": {
-      "type": "http",
-      "url": "https://mcp.clous.app/employee"
-    }
+  "keywords": ["clous", "plugins", "agents", "mcp", "sdk"],
+  "interface": {
+    "displayName": "Clous Agent Company",
+    "shortDescription": "Install Clous plugin packs for developers, agents, and people teams.",
+    "longDescription": "Curated marketplace for the Clous development, use, and HR plugins.",
+    "developerName": "Clous AI",
+    "category": "Productivity",
+    "websiteURL": "https://www.clous.ai",
+    "privacyPolicyURL": "https://www.clous.ai/privacy",
+    "termsOfServiceURL": "https://www.clous.ai/terms"
   }
 }

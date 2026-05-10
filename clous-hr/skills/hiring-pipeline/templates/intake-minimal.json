@@ -1,0 +1,24 @@
+{
+  "$schema": "https://clous.app/schemas/hiring-pipeline-minimal.json",
+  "role": {
+    "title": "string",
+    "level": "string",
+    "team": "string"
+  },
+  "business_context": {
+    "role_type": "new_headcount | backfill | conversion",
+    "business_need": "string",
+    "urgency": "critical | high | medium | low"
+  },
+  "requirements": {
+    "must_have": [
+      "array of strings"
+    ],
+    "nice_to_have": [
+      "array of strings"
+    ]
+  },
+  "timeline": {
+    "target_start_date": "YYYY-MM-DD"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "clous-use",
+  "version": "2.0.0",
+  "description": "Operational plugin that lets external AI agents use Clous through the CLI, SDKs, remote MCP servers, and APIs.",
+  "author": {
+    "name": "Clous AI",
+    "email": "engineering@clous.app",
+    "url": "https://www.clous.ai"
+  },
+  "homepage": "https://docs.clous.ai/agents",
+  "repository": "https://github.com/clous-ai/plugins",
+  "license": "MIT",
+  "keywords": ["clous", "agents", "operations", "mcp", "api", "cli"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Clous Use",
+    "shortDescription": "Use Clous platform workflows from external AI agents.",
+    "developerName": "Clous AI",
+    "category": "Productivity"
+  }
+}

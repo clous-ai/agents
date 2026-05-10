@@ -1,35 +1,22 @@
 # Architecture
 
-This plugin separates skills, agents, hooks, and MCP servers for clarity.
+This repo is a plugin marketplace, not a single plugin.
 
 ```
-User Prompt
-   |
-   v
-Agents (hreng-hiring / hreng-performance / hreng-org)
-   |   \ 
-   |    \__ assemble templates
-   |
-   v
-Skills (hreng-*)  ---> examples/ + templates/ + references.md
-   |
-   v
-Outputs (JSON/Markdown)
-
-Hooks (PreToolUse/PostToolUse/UserPromptSubmit)
-   ^
-   |
-   +-- run automatically on events
-
-MCP Servers (remote)
-   ^
-   |
-   +-- optional tool calls when enabled
+Marketplace manifests
+  |
+  +-- clous-development
+  |     +-- SDKs, API/CLI/MCP/OAuth/A2A/webhook skills
+  |
+  +-- clous-use
+  |     +-- safe agent operation skills and commands
+  |
+  +-- clous-hr
+        +-- people operations skills, commands, agents, hooks
 ```
 
-## Responsibilities
+## Ownership
 
-- **Skills**: Single-purpose commands with defined inputs/outputs
-- **Agents**: Orchestrators that select and sequence skills
-- **Hooks**: Event listeners that run automatically
-- **MCP**: External tools for HR or employee systems
+- Root owns marketplace metadata, shared validation, and repository-wide docs.
+- Plugin roots own their own manifests, skills, commands, agents, hooks, scripts, assets, and team profiles.
+- Runtime API contracts are owned by `cloush-server`; this repo packages SDKs and agent-facing integration surfaces.

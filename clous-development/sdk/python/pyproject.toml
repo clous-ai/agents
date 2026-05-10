@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clous-sdk"
+version = "0.1.0"
+description = "Production Python SDK and CLI for the Clous API, A2A, OAuth, and MCP config."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Clous AI", email = "engineering@clous.app" }]
+keywords = ["clous", "sdk", "api", "a2a", "oauth", "mcp"]
+
+[project.scripts]
+clous = "clous_sdk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+clous_sdk = ["py.typed"]

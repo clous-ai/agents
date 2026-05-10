@@ -1,0 +1,32 @@
+{
+  "name": "clous-use",
+  "version": "2.0.0",
+  "description": "Operational plugin that lets external AI agents use Clous through the CLI, SDKs, remote MCP servers, and APIs.",
+  "author": {
+    "name": "Clous AI",
+    "email": "engineering@clous.app",
+    "url": "https://www.clous.ai"
+  },
+  "homepage": "https://docs.clous.ai/agents",
+  "repository": "https://github.com/clous-ai/plugins",
+  "license": "MIT",
+  "keywords": ["clous", "agents", "operations", "mcp", "api", "cli"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Clous Use",
+    "shortDescription": "Use Clous platform workflows from external AI agents.",
+    "longDescription": "A safe operating pack for AI agents that need to run Clous workflows, manage objects, retrieve knowledge, inspect agent runs, and work through MCP, API, or CLI surfaces.",
+    "developerName": "Clous AI",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write", "Bash"],
+    "websiteURL": "https://docs.clous.ai/agents",
+    "privacyPolicyURL": "https://www.clous.ai/privacy",
+    "termsOfServiceURL": "https://www.clous.ai/terms",
+    "defaultPrompt": [
+      "Use Clous Use to run a Clous agent workflow.",
+      "Use Clous Use to inspect Clous objects and agent-run status safely."
+    ]
+  }
+}

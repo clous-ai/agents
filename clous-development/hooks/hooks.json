@@ -1,0 +1,24 @@
+{
+  "PreToolUse": [
+    {
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "If editing SDK, OAuth, MCP, API, A2A, webhook, or credential examples, verify no secrets are hardcoded and public contracts match Clous backend routes.",
+          "timeout": 5
+        }
+      ]
+    },
+    {
+      "matcher": "Bash",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "For commands touching SDK release, package publishing, auth, or production endpoints, confirm the command is local validation or explicitly requested release work.",
+          "timeout": 5
+        }
+      ]
+    }
+  ]
+}

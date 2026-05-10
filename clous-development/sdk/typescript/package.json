@@ -1,0 +1,28 @@
+{
+  "name": "@clous/sdk",
+  "version": "0.1.0",
+  "description": "Production TypeScript SDK for Clous API, A2A, OAuth, and MCP config.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "clous",
+    "sdk",
+    "api",
+    "a2a",
+    "oauth",
+    "mcp"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,16 +1,18 @@
-# Naming Conventions
+# Naming
 
-These rules keep skills and agents consistent and discoverable.
+## Plugin Names
+
+- `clous-development`
+- `clous-use`
+- `clous-hr`
 
 ## Skills
 
-- Prefix required: `hreng-`
-- Verbs are short: `hire-`, `perf-`, `org-`, `onboard-`
-- One job per skill (no overlapping responsibilities)
-- Avoid synonyms across skills (pick one term and stick to it)
+- Use lowercase hyphen-case.
+- Folder name and `SKILL.md` frontmatter `name` must match.
+- Do not use router skills; route through commands, agents, and README guidance.
+- Do not use generic `*-skills` suffixes for active skill names.
 
-## Agents
+## Commands
 
-- Prefix required: `hreng-`
-- Use domain nouns: `hreng-hiring`, `hreng-performance`, `hreng-org`
-- Agents orchestrate skills and assemble templates; they do not replace skills
+Commands should match the user-facing workflow name, for example `hiring-pipeline`, `api`, or `run-agent`.
