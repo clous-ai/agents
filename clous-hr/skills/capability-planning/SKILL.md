@@ -49,6 +49,18 @@ Do **not** use this skill when:
 4. **Prioritize** gaps by impact and urgency.
 5. **Choose mitigations**: training, hiring, role changes, or vendor support.
 
+## Skills Intelligence Rule
+
+Treat skills as decision inputs, not decorative metadata. Keep the taxonomy as small as possible while it still helps the team decide whether to train, hire, borrow, reallocate, automate, or stop investing.
+
+Validated evidence is stronger than self-assessment:
+
+- work artifacts, shipped projects, incident ownership, code/review history, customer outcomes, assessments, manager calibration, and peer feedback
+- roadmap task maps that show which work needs which skill by date
+- labor-market or vendor evidence only when it changes a real build-buy-borrow decision
+
+Flag any matrix that is based only on self-reported skills as low confidence.
+
 ## Skills Matrix Template
 
 Use `templates/skills-matrix.json` as the canonical structure. A typical instance:
@@ -145,5 +157,7 @@ Use `templates/skills-matrix.json` as the canonical structure. A typical instanc
 - Ignoring **soft skills and leadership capabilities** needed for scale.
 - Over-relying on **a single expert** instead of building a bench.
 - Creating a matrix but **not turning it into concrete training or hiring actions**.
+- Building a large taxonomy that no owner will maintain.
+- Ignoring work that should be automated or redistributed instead of trained.
 
 The output should make it obvious which 3–5 skill gaps matter most and exactly what the team plans to do about each one.

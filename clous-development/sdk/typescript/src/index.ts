@@ -25,14 +25,16 @@ export class ClousApiError extends Error {
     this.name = "ClousApiError";
     this.status = status;
     this.payload = payload;
-    this.requestId = requestId;
+    if (requestId !== undefined) {
+      this.requestId = requestId;
+    }
   }
 }
 
 export class ClousClient {
   readonly baseUrl: string;
-  private readonly apiKey?: string;
-  private readonly accessToken?: string;
+  private readonly apiKey: string | undefined;
+  private readonly accessToken: string | undefined;
   private readonly timeoutMs: number;
   private readonly fetchImpl: typeof fetch;
   private readonly headers: Record<string, string>;
@@ -73,12 +75,15 @@ export class ClousClient {
     }
 
     try {
-      const response = await this.fetchImpl(url, {
+      const requestInit: RequestInit = {
         method,
         headers,
-        body,
         signal: controller.signal,
-      });
+      };
+      if (body !== undefined) {
+        requestInit.body = body;
+      }
+      const response = await this.fetchImpl(url, requestInit);
       const payload = await decodeResponse(response);
       if (!response.ok) {
         const requestId = response.headers.get("x-request-id") ?? undefined;
@@ -99,7 +104,8 @@ export class ClousClient {
   }
 
   listObjects<T = unknown>(objectType: string, query?: Record<string, unknown>): Promise<T> {
-    return this.request<T>("GET", `/objects/${objectType}/`, { query });
+    const options = query === undefined ? {} : { query };
+    return this.request<T>("GET", `/objects/${objectType}/`, options);
   }
 
   getObject<T = unknown>(objectType: string, objectId: string): Promise<T> {
@@ -177,7 +183,14 @@ export class OAuthClient {
 
   constructor(options: { origin?: string; fetchImpl?: typeof fetch; timeoutMs?: number } = {}) {
     this.origin = (options.origin ?? env("CLOUS_API_ORIGIN") ?? "https://api.clous.app").replace(/\/+$/, "");
-    this.http = new ClousClient({ baseUrl: this.origin, fetchImpl: options.fetchImpl, timeoutMs: options.timeoutMs });
+    const clientOptions: ClousClientOptions = { baseUrl: this.origin };
+    if (options.fetchImpl !== undefined) {
+      clientOptions.fetchImpl = options.fetchImpl;
+    }
+    if (options.timeoutMs !== undefined) {
+      clientOptions.timeoutMs = options.timeoutMs;
+    }
+    this.http = new ClousClient(clientOptions);
   }
 
   openidConfiguration<T = unknown>(): Promise<T> {
